@@ -35,14 +35,9 @@ int *read_ints(const char *path, int *out_count) {
 	return nums;
 }
 
-int cmp_init(const void *a, const void *b) {
-	int x = *(const int *)a;
-	int y = *(const int *)b;
-	return (x > y) - (x < y);
-}
-
-int multiply_top_three(int *countArray){
+void get_answers(int *countArray){
 	int top_id[3] = {-1, -1, -1};
+	int bottom_id[3] = {9999, 9999, 9999};
 	for (int id = 0; id < 999; id++) {
 		int occ = countArray[id];
 		for (int j = 0; j < 3; j++) {
@@ -53,11 +48,25 @@ int multiply_top_three(int *countArray){
 				break;
 			}
 		}
+				
+		for (int j = 0; j < 3; j++) {
+			if (occ > 0 && (bottom_id[j] == 9999 || occ < countArray[bottom_id[j]])) {
+				for (int k = 2; k > j; k--) 
+					bottom_id[k] = bottom_id[k-1];
+				bottom_id[j] = id;
+				break;
+			}
+		}
 	}
-		
-	return top_id[0] * top_id[1] * top_id[2];
-}
 
+	int result_p1 = top_id[0] * top_id[1] * top_id[2];
+	printf("Part 1 answer is %d: ",result_p1);
+
+	int result_p2 = bottom_id[0] * bottom_id[1] * bottom_id[2];
+	printf("Part 2 answer id %d: ", result_p2);
+
+
+}
 
 int main() {
 	int count;
@@ -67,14 +76,14 @@ int main() {
 		exit(1);
 	}
 
-	int countArray[999] = {0}; //We know all inputs are 3 digit numbers
+	int countArray[1000] = {0}; //We know all inputs are 3 digit numbers
 
 	for (int i = 0; i < count; i++) {
 		countArray[nums[i]] += 1;
 	}
 
-	int result = multiply_top_three(countArray);
-	printf("Answer is: %d", result);
+	get_answers(countArray);
+	free(nums);
 }
 
 
