@@ -34,21 +34,18 @@ int main(void) {
 	
 	int distance = 0;
 	int rel_index = 0;
-	char *field_seg = "roygbiv";
-	int field_seg_len = 7;
+	char *field_seg = "roygbv";
+	int field_seg_len = 6;
 	for (size_t i = 0; i < len; i++) {
 		char next = instructions[i];
 		if (!strchr("roygbiv", next)) continue;
-		char current = field_seg[rel_index];
-		while (next != current) {
+		do {
 			rel_index += 1;
 			distance += 1;
 			if (rel_index >= field_seg_len) {
 				rel_index = 0;
-			}
-			current = field_seg[rel_index];
-			printf("Current: %c. Next: %c", current, next); 
-		}
+			}		
+		} while (field_seg[rel_index] != next);
 	}
 
 	printf("Distance Traveled: %d", distance);
